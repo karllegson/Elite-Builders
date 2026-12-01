@@ -25,6 +25,10 @@ export const business = {
   license: "CSLB #970551",
   licenseNumber: "970551",
   domain: "https://www.elitebuildersco.com",
+  /** Google Business Profile listing for the Modesto office (schema `hasMap`). */
+  googleMapsUrl: "https://maps.google.com/?cid=16827320770652446759",
+  /** Default for the Site Config Instagram setting. */
+  instagramUrl: "https://www.instagram.com/elitebuilders.ix/",
   /** RenoFi partner page — linked from the /financing page. */
   financingUrl: "https://pros.renofi.com/pros/elite-builders-ix-corp/financing",
 } as const;

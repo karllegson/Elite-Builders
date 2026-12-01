@@ -8,7 +8,11 @@ import {
   featuredFooterServiceAreas,
   services,
 } from "@/lib/site/config";
+import SocialIcon from "@/components/site/SocialIcon";
 import { framingFirstTagline } from "@/lib/site/messaging";
+import { getSocialProfiles } from "@/lib/site/socialProfiles";
+
+const socialProfiles = getSocialProfiles();
 
 const uniqueServices = services.filter(
   (service, index) => services.findIndex((s) => s.href === service.href) === index
@@ -80,6 +84,23 @@ export default function SiteFooter() {
             <p className="mt-6 inline-flex rounded-full border border-solid border-white/15 px-3 py-1 text-xs font-medium text-white/60">
               Licensed &amp; insured · {business.license}
             </p>
+            {socialProfiles.length > 0 ? (
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Social media">
+                {socialProfiles.map((profile) => (
+                  <li key={profile.network}>
+                    <a
+                      href={profile.url}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`${business.name} on ${profile.label}`}
+                      className="flex size-11 items-center justify-center rounded-full border border-solid border-white/15 text-white/75 transition-colors hover:border-white/40 hover:text-white"
+                    >
+                      <SocialIcon network={profile.network} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
 
           <nav aria-label="Footer services">

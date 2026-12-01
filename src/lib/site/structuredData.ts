@@ -1,5 +1,6 @@
-import { business } from "./config";
+import { business, serviceAreas } from "./config";
 import { SITE_URL, logoSchemaImage } from "./seo";
+import { socialProfileUrls } from "./socialProfiles";
 
 /**
  * JSON-LD builders for public pages. Every value comes from facts shown on the
@@ -62,6 +63,28 @@ export function businessReference() {
         url: "https://www.cslb.ca.gov/",
       },
     },
+  };
+}
+
+/** The company as a local business, rendered on every public page by the site layout. */
+export function siteBusinessSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "@id": BUSINESS_ID,
+    name: business.name,
+    url: SITE_URL,
+    telephone: business.phone,
+    email: business.email,
+    logo: logoSchemaImage,
+    image: logoSchemaImage.url,
+    address: postalAddress,
+    hasMap: business.googleMapsUrl,
+    sameAs: socialProfileUrls(),
+    foundingDate: String(business.foundedYear),
+    areaServed: serviceAreas.map((area) => ({ "@type": "City", name: `${area.city}, CA` })),
+    description:
+      "Framing-first contractor serving the Bay Area, Central Valley, and Southern California — residential, new construction, custom home, rough, and structural framing plus custom and luxury home building.",
   };
 }
 
