@@ -136,7 +136,10 @@ export default function SiteFooter() {
       <div className="relative border-t border-solid border-white/10">
         <div className="site-container flex flex-col items-center justify-between gap-2 pb-28 pt-6 text-xs text-white/45 sm:flex-row sm:pb-6">
           <p>
-            © {new Date().getFullYear()} {business.name}. All rights reserved.
+            © {new Date().getFullYear()} {business.name}. All rights reserved. ·{" "}
+            <Link href="/privacy-policy" className="text-white/70 transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
           </p>
           <p className="text-center">
             Framing-First Contractor · Bay Area · Central Valley · Southern California

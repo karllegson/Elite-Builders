@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, Lock } from "lucide-react";
@@ -233,7 +234,18 @@ export default function ContactForm({
           }`}
         >
           <Lock size={13} aria-hidden />
-          Licensed &amp; insured. Your information is never shared.
+          <span>
+            Licensed &amp; insured. Your information is never shared. See our{" "}
+            <Link
+              href="/privacy-policy"
+              className={`underline underline-offset-2 ${
+                isCard ? "hover:text-site-text" : "hover:text-white"
+              }`}
+            >
+              Privacy Policy
+            </Link>
+            .
+          </span>
         </p>
       </div>
     </form>
