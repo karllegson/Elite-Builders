@@ -87,6 +87,7 @@ export async function createContactSubmission(
   input: ContactSubmissionInput,
 ): Promise<ContactSubmission | null> {
   if (!hasAdminClient()) {
+    console.error("[contact] Supabase admin client not configured");
     return null;
   }
 
@@ -108,11 +109,13 @@ export async function createContactSubmission(
       .single();
 
     if (error || !data) {
+      console.error("[contact] Insert failed", error);
       return null;
     }
 
     return mapRow(data as ContactSubmissionRow);
-  } catch {
+  } catch (error) {
+    console.error("[contact] Insert threw", error);
     return null;
   }
 }
