@@ -1,5 +1,6 @@
 import {
   readAnalyticsSettings,
+  resolveGaMeasurementId,
   type AnalyticsSettings,
 } from "@/lib/admin/analyticsSettings";
 import { sendSiteAnalyticsEvent } from "@/lib/analytics/client";
@@ -29,6 +30,11 @@ export function trackAnalyticsEvent(
   params?: Record<string, string | number | boolean>,
 ): void {
   if (typeof window === "undefined") {
+    return;
+  }
+
+  // Sent once per form, after a successful submit (see ContactForm); the admin setting can turn it off.
+  if (eventName === "estimate_form_submit" && !readAnalyticsSettings().trackEstimateForms) {
     return;
   }
 
@@ -65,6 +71,8 @@ export function trackAnalyticsEvent(
   window.gtag("event", eventName, params);
 }
 
+let gaPageViewSent = false;
+
 export function trackPageView(pagePath: string): void {
   if (typeof window === "undefined") {
     return;
@@ -76,27 +84,22 @@ export function trackPageView(pagePath: string): void {
     referrer: document.referrer || undefined,
   });
 
-  const settings = readAnalyticsSettings();
-  const measurementId = resolveGaMeasurementIdFromSettings(settings);
+  // GA4 gets one page view per full page load, sent here. Client-side route changes are counted
+  // by GA4 itself (Enhanced Measurement: "Page changes based on browser history events", on for
+  // this property), so sending them here too would count each one twice.
+  if (gaPageViewSent) {
+    return;
+  }
 
+  const measurementId = resolveGaMeasurementId();
   if (measurementId && typeof window.gtag === "function") {
-    window.gtag("config", measurementId, {
-      page_path: pagePath,
+    gaPageViewSent = true;
+    window.gtag("event", "page_view", {
+      page_location: window.location.href,
+      page_title: document.title,
+      send_to: measurementId,
     });
   }
-}
-
-function resolveGaMeasurementIdFromSettings(settings: AnalyticsSettings): string | null {
-  if (!settings.ga4Enabled) {
-    return null;
-  }
-
-  const fromSettings = settings.ga4MeasurementId.trim();
-  if (fromSettings) {
-    return fromSettings;
-  }
-
-  return process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || null;
 }
 
 export function initGoogleAnalytics(measurementId: string): void {
@@ -104,23 +107,24 @@ export function initGoogleAnalytics(measurementId: string): void {
     return;
   }
 
-  if (typeof window.gtag === "function") {
-    window.gtag("config", measurementId, { send_page_view: true });
-    return;
+  if (typeof window.gtag !== "function") {
+    const dataLayer = (window.dataLayer = window.dataLayer || []);
+    // gtag.js only processes `arguments` objects, not arrays: keep this a regular function.
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      dataLayer.push(arguments);
+    } as Gtag;
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    document.head.appendChild(script);
+
+    window.gtag("js", new Date());
   }
 
-  window.dataLayer = window.dataLayer ?? [];
-  window.gtag = ((...args: unknown[]) => {
-    window.dataLayer?.push(args);
-  }) as Gtag;
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-  document.head.appendChild(script);
-
-  window.gtag("js", new Date());
-  window.gtag("config", measurementId, { send_page_view: true });
+  // No automatic page view here: trackPageView sends the one for this page load.
+  window.gtag("config", measurementId, { send_page_view: false });
 }
 
 export function initMicrosoftClarity(projectId: string): void {
