@@ -44,28 +44,6 @@ function applyAnalyticsScripts(): () => void {
     });
   };
 
-  const onFormSubmit = (event: Event) => {
-    if (!settings.trackEstimateForms) {
-      return;
-    }
-
-    const form = event.target;
-    if (!(form instanceof HTMLFormElement)) {
-      return;
-    }
-
-    if (form.getAttribute("aria-label") !== "Request a free estimate") {
-      return;
-    }
-
-    const formData = new FormData(form);
-    trackAnalyticsEvent("estimate_form_submit", {
-      page_path: window.location.pathname,
-      service: String(formData.get("service") ?? ""),
-      city: String(formData.get("city") ?? ""),
-    });
-  };
-
   const onOutboundClick = (event: MouseEvent) => {
     if (!settings.trackOutboundLinks) {
       return;
@@ -88,12 +66,10 @@ function applyAnalyticsScripts(): () => void {
 
   document.addEventListener("click", onPhoneClick);
   document.addEventListener("click", onOutboundClick);
-  document.addEventListener("submit", onFormSubmit, true);
 
   return () => {
     document.removeEventListener("click", onPhoneClick);
     document.removeEventListener("click", onOutboundClick);
-    document.removeEventListener("submit", onFormSubmit, true);
   };
 }
 
