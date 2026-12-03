@@ -23,6 +23,7 @@ const STATIC_ROUTES = [
   "/services",
   "/service-areas",
   "/blog",
+  "/privacy-policy",
 ] as const;
 
 function sitemapUrl(
