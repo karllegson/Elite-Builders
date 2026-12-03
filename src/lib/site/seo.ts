@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { business } from "./config";
+import { socialProfileUrls } from "./socialProfiles";
 
 export const SITE_URL = business.domain;
 export const SITE_NAME = business.name;
@@ -185,8 +186,9 @@ export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE_NAME,
-  alternateName: SITE_BRAND,
+  alternateName: "Elite Builders",
   url: SITE_URL,
+  sameAs: socialProfileUrls(),
   logo: {
     "@type": "ImageObject",
     url: SITE_LOGO.url,

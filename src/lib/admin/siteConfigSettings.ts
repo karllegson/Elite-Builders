@@ -586,7 +586,7 @@ export function createDefaultSiteConfigValues(): SiteConfigValues {
     reviewDatePosition: "top",
     socialFacebook: "",
     socialTwitter: "",
-    socialInstagram: "",
+    socialInstagram: business.instagramUrl,
     socialLinkedIn: "",
     socialYoutube: "",
     socialPinterest: "",

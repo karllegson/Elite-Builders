@@ -21,7 +21,7 @@ import { getServiceSubPagesForCategory } from "@/lib/site/serviceSubPages";
 import { homepageFaqs, framingFirstTagline } from "@/lib/site/messaging";
 import { homeImages } from "@/lib/site/images";
 import { completedProjects, currentProjects, type Project } from "@/lib/site/projects";
-import { homepageMetadata, logoSchemaImage, organizationSchema } from "@/lib/site/seo";
+import { homepageMetadata } from "@/lib/site/seo";
 
 const ContactForm = dynamic(() => import("@/components/site/ContactForm"));
 const BuilderPartnersSection = dynamic(
@@ -96,29 +96,6 @@ const audiences: Omit<Audience, "action">[] = [
 
 const faqs = [...homepageFaqs];
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "GeneralContractor",
-  name: business.name,
-  url: business.domain,
-  telephone: business.phone,
-  email: business.email,
-  logo: logoSchemaImage,
-  image: logoSchemaImage.url,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: business.address.street,
-    addressLocality: business.address.city,
-    addressRegion: business.address.state,
-    postalCode: business.address.zip,
-    addressCountry: "US",
-  },
-  foundingDate: String(business.foundedYear),
-  areaServed: serviceAreas.map((area) => ({ "@type": "City", name: `${area.city}, CA` })),
-  description:
-    "Framing-first contractor serving the Bay Area, Central Valley, and Southern California — residential, new construction, custom home, rough, and structural framing plus custom and luxury home building.",
-};
-
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -149,14 +126,6 @@ export default async function HomePage() {
   ];
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
