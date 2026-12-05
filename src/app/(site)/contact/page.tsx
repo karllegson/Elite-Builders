@@ -38,7 +38,7 @@ export default function ContactPage() {
       <ContactPageHero />
 
       <section className="section bg-site-surface">
-        <div className="site-container grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-14">
+        <div className="site-container grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-14">
           <ContactForm formType="contact" />
 
           <aside className="grid gap-4 lg:sticky lg:top-28">
@@ -55,7 +55,7 @@ export default function ContactPage() {
                         <span className="block text-xs font-medium uppercase tracking-[0.14em] text-site-text-muted">
                           {label}
                         </span>
-                        <span className="mt-0.5 block break-words font-display font-semibold text-brand-ink">
+                        <span className="mt-0.5 block font-display [overflow-wrap:anywhere] font-semibold text-brand-ink">
                           {value}
                         </span>
                       </span>
