@@ -15,7 +15,7 @@ import { getSocialProfiles } from "@/lib/site/socialProfiles";
 const pageMetadata = buildPageMetadata({
   title: "Links",
   description:
-    "Get a free estimate, call Elite Builders IX, and see our framing and home building services, projects and service areas.",
+    "Get a free estimate, call Elite Builders IX, and see our framing services, projects and service areas.",
   path: "/links",
   noIndex: true,
 });
@@ -28,12 +28,6 @@ export const metadata: Metadata = {
 
 const socialProfiles = getSocialProfiles();
 
-/** Short lines for the service buttons; the full descriptions are too long for a link list. */
-const serviceTaglines: Record<string, string> = {
-  "framing-contractor": "Residential & custom framing",
-  "home-builder": "Custom homes & additions",
-};
-
 type Thumb = { src: string; alt: string } | { icon: LucideIcon };
 
 type LinkItem = {
@@ -45,13 +39,20 @@ type LinkItem = {
 
 const photo = (key: HomeImageKey): Thumb => homeImages[key];
 
+const framing = services.find((service) => service.slug === "framing-contractor");
+
+// Framing only: the link list stays short, and Home Builder is reachable from the site.
 const offerLinks: LinkItem[] = [
-  ...services.map((service) => ({
-    label: service.title,
-    sublabel: serviceTaglines[service.slug],
-    href: service.href,
-    thumb: photo(service.image),
-  })),
+  ...(framing
+    ? [
+        {
+          label: framing.title,
+          sublabel: "Residential & custom framing",
+          href: framing.href,
+          thumb: photo(framing.image),
+        },
+      ]
+    : []),
   {
     label: "Financing Options",
     sublabel: "Ways to pay for your project",
