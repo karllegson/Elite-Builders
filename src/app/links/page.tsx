@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeDollarSign, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeDollarSign, MapPin, Phone, ShieldCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import LinksClickTracker from "@/components/site/links/LinksClickTracker";
 import LinksShareButton from "@/components/site/links/LinksShareButton";
@@ -237,26 +237,18 @@ export default function LinksPage() {
                   No pressure. No obligation. We reply within one business day.
                 </span>
               </Link>
-            </li>
-            <li>
-              <LinkButton
-                item={{
-                  label: `Call ${business.phone}`,
-                  sublabel: "Talk to our team",
-                  href: business.phoneHref,
-                  thumb: { icon: Phone },
-                }}
-              />
-            </li>
-            <li>
-              <LinkButton
-                item={{
-                  label: "Email Us",
-                  sublabel: business.email,
-                  href: `mailto:${business.email}`,
-                  thumb: { icon: Mail },
-                }}
-              />
+              {/* The form is the main action; calling stays available as a quiet backup. */}
+              <p className="mt-1 text-center text-sm text-white/65">
+                Prefer to talk?{" "}
+                <a
+                  href={business.phoneHref}
+                  data-links-label="Call"
+                  className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-white underline-offset-4 hover:underline"
+                >
+                  <Phone size={14} aria-hidden />
+                  Call {business.phone}
+                </a>
+              </p>
             </li>
 
             <li>
