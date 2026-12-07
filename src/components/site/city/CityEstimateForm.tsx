@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, Lock } from "lucide-react";
 import { CITY_AUDIENCE_EVENT } from "@/components/site/city/CityAudienceLink";
 import { getAnalyticsSettings, trackAnalyticsEvent } from "@/lib/site/analytics";
+import { trackMetaEvent } from "@/lib/site/metaPixel";
 import type { CityAudience, CityProjectType } from "@/lib/site/cityPages";
 import { business } from "@/lib/site/config";
 
@@ -152,6 +153,7 @@ export function CityEstimateForm({ city, defaultCity, projectTypes }: CityEstima
           city: String(formData.get("city") ?? ""),
         });
       }
+      trackMetaEvent("Lead");
 
       form.reset();
       setSubmitState("success");
