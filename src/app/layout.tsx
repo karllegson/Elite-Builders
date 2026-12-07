@@ -5,6 +5,9 @@ import { SITE_URL } from "@/lib/site/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: {
+    other: { "facebook-domain-verification": "j6kmaie6cr9r7x3d1qsyy7sjerm1wm" },
+  },
 };
 
 /** Phase 1 SEO — mobile-friendly viewport defaults for all public pages. */

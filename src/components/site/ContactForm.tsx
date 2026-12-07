@@ -77,7 +77,8 @@ export default function ContactForm({
         city: String(formData.get("city") ?? ""),
         form_type: formType,
       });
-      trackMetaEvent(formType === "contact" ? "Contact" : "Lead");
+      // Lead for every saved form: the homepage estimate form uses formType "contact" too.
+      trackMetaEvent("Lead");
 
       form.reset();
       setSubmitState("success");
