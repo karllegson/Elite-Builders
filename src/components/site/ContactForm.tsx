@@ -6,6 +6,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, Lock } from "lucide-react";
 import type { ContactFormType } from "@/lib/contact/submissions.types";
 import { trackAnalyticsEvent } from "@/lib/site/analytics";
+import { trackMetaEvent } from "@/lib/site/metaPixel";
 import { business, services } from "@/lib/site/config";
 
 type ContactFormProps = {
@@ -76,6 +77,7 @@ export default function ContactForm({
         city: String(formData.get("city") ?? ""),
         form_type: formType,
       });
+      trackMetaEvent(formType === "contact" ? "Contact" : "Lead");
 
       form.reset();
       setSubmitState("success");

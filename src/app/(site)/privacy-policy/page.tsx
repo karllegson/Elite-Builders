@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/site/PageHero";
+import SellShareOptOut from "@/components/site/SellShareOptOut";
 import { business } from "@/lib/site/config";
 import { buildPageMetadata } from "@/lib/site/seo";
 
@@ -7,6 +8,9 @@ import { buildPageMetadata } from "@/lib/site/seo";
  * Policy text approved by Karl (December 2026). Source: Claude Doc "Elite Builders IX Privacy
  * Policy (draft)". Any wording change needs his sign-off again, and a new LAST_UPDATED date.
  * Business details still to confirm are marked TODO(confirm) below.
+ *
+ * TODO(confirm): the Meta Pixel changes (sections 2, 3, 4, 5, 6 and 8) need Karl's sign-off,
+ * and LAST_UPDATED should be the day they go live.
  */
 
 export const metadata: Metadata = buildPageMetadata({
@@ -16,7 +20,13 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/privacy-policy",
 });
 
-const LAST_UPDATED = "December 2, 2026";
+const LAST_UPDATED = "December 7, 2026";
+
+const metaPolicyLink = (
+  <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">
+    Meta&rsquo;s Privacy Policy
+  </a>
+);
 
 const mailLink = (
   <a href={`mailto:${business.email}`}>{business.email}</a>
@@ -86,6 +96,16 @@ export default function PrivacyPolicyPage() {
               (city or region, based on IP address), and your device, browser and operating system.
               We use this information in aggregate; we do not use it to identify you personally.
             </p>
+            <p>
+              <strong>Meta Pixel.</strong> We also use the Meta Pixel, a tool from Meta Platforms,
+              Inc., the company behind Facebook and Instagram. When you visit the Site, the Meta Pixel
+              sends Meta the pages you view, whether you send us a form or tap our phone number or
+              email link, and technical details such as your IP address, browser, and Meta cookie or
+              device identifiers. We do not send Meta your name, phone number, email address or
+              anything you type into our forms. Meta may link this information to your Facebook or
+              Instagram account. We use it to measure our ads and to show our ads to people who have
+              visited the Site. You can opt out at any time; see Section 5.
+            </p>
 
             <h2>3. How we use your information</h2>
             <p>We use the information we collect to:</p>
@@ -94,6 +114,10 @@ export default function PrivacyPolicyPage() {
               <li>Prepare estimates, proposals and schedules</li>
               <li>Provide and manage the services you hire us for</li>
               <li>Understand how the Site is used so we can improve it</li>
+              <li>
+                Measure our ads on Facebook and Instagram and show them to people who have visited
+                the Site
+              </li>
               <li>Protect the Site against spam and misuse</li>
               <li>Meet our legal, licensing and record-keeping obligations</li>
             </ul>
@@ -105,8 +129,11 @@ export default function PrivacyPolicyPage() {
             <h2>4. How we share your information</h2>
             <p>
               <strong>
-                We do not sell or rent your personal information, and we do not share it for
-                cross-context behavioral advertising.
+                We do not sell or rent your personal information for money. We do give Meta limited
+                information about your activity on the Site for advertising, as described in Section
+                2. California law may treat this as &ldquo;selling&rdquo; or &ldquo;sharing&rdquo;
+                personal information for cross-context behavioral advertising, and you can opt out of
+                it (see Section 5).
               </strong>
             </p>
             <p>We share information only:</p>
@@ -115,6 +142,10 @@ export default function PrivacyPolicyPage() {
                 <strong>With service providers</strong> who help us run the Site and our business,
                 such as our website hosting and database provider and Google (for analytics). They
                 may use your information only to provide services to us.
+              </li>
+              <li>
+                <strong>With Meta, for advertising,</strong> as described in Section 2. Meta uses
+                this information under {metaPolicyLink}.
               </li>
               <li>
                 <strong>With people working on your project,</strong> such as subcontractors or
@@ -130,7 +161,7 @@ export default function PrivacyPolicyPage() {
               </li>
             </ul>
 
-            <h2>5. Cookies and analytics choices</h2>
+            <h2>5. Cookies, analytics and advertising choices</h2>
             <p>
               Most web browsers let you block or delete cookies in their settings. Blocking cookies
               will not stop the Site&rsquo;s forms from working.
@@ -150,11 +181,18 @@ export default function PrivacyPolicyPage() {
               </a>
               .
             </p>
+            <h3 id="do-not-sell-or-share">Do Not Sell or Share My Personal Information</h3>
             <p>
-              <strong>Do Not Track and Global Privacy Control.</strong> The Site does not track
-              visitors across third-party websites. Because we do not sell or share personal
-              information, there is nothing further to opt out of; we honor Global Privacy Control
-              signals as an opt-out request where the law requires.
+              To stop the Site from sending your activity to Meta, use the button below. We save your
+              choice in this browser, so repeat it on each browser and device you use. Clearing your
+              browser data removes it.
+            </p>
+            <SellShareOptOut />
+            <p>
+              <strong>Global Privacy Control.</strong> If your browser sends a Global Privacy Control
+              (GPC) signal, we treat it as a request to opt out of selling and sharing, and the Meta
+              Pixel does not load in that browser. <strong>Do Not Track.</strong> The Site does not
+              respond to Do Not Track signals, which have no common standard.
             </p>
 
             <h2>6. How long we keep information</h2>
@@ -165,7 +203,8 @@ export default function PrivacyPolicyPage() {
             <p>
               We keep estimate requests and contact messages for as long as needed to respond and, if
               you become a customer, for as long as required for our contracts, warranties, licensing
-              and tax records. Google Analytics data is kept for 14 months.
+              and tax records. Google Analytics data is kept for 14 months. Meta keeps the
+              information it receives through the Meta Pixel under {metaPolicyLink}.
             </p>
 
             <h2>7. How we protect information</h2>
@@ -193,8 +232,8 @@ export default function PrivacyPolicyPage() {
                 example, records we must keep for licensing or tax purposes)
               </li>
               <li>
-                <strong>Opt out</strong> of the sale or sharing of your personal information (we do
-                not sell or share it)
+                <strong>Opt out</strong> of the sale or sharing of your personal information (see
+                Section 5)
               </li>
               <li>
                 <strong>Not be discriminated against</strong> for using any of these rights
@@ -208,10 +247,15 @@ export default function PrivacyPolicyPage() {
             <p>
               <strong>Categories of personal information collected in the past 12 months:</strong>{" "}
               identifiers (name, email, phone); general location (city); project details you
-              provide; and internet activity (Site usage data through Google Analytics). Sources:
-              you, and your browser or device. Purposes: as described in Section 3. Disclosed to:
-              the service providers and project partners described in Section 4. We have not sold or
-              shared personal information in the past 12 months.
+              provide; and internet activity (Site usage data through Google Analytics and the Meta
+              Pixel). Sources: you, and your browser or device. Purposes: as described in Section 3.
+              Disclosed to: the service providers, project partners and Meta described in Section 4.
+            </p>
+            <p>
+              <strong>Categories sold or shared for cross-context behavioral advertising:</strong>{" "}
+              identifiers (IP address and cookie or device IDs) and internet activity on the Site,
+              given to Meta through the Meta Pixel. We do not knowingly sell or share the personal
+              information of anyone under 16.
             </p>
             <p>
               <strong>Shine the Light (Cal. Civ. Code § 1798.83).</strong> We do not share personal

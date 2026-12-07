@@ -160,6 +160,13 @@ export default function SiteFooter() {
             © {new Date().getFullYear()} {business.name}. All rights reserved. ·{" "}
             <Link href="/privacy-policy" className="text-white/70 transition-colors hover:text-white">
               Privacy Policy
+            </Link>{" "}
+            ·{" "}
+            <Link
+              href="/privacy-policy#do-not-sell-or-share"
+              className="text-white/70 transition-colors hover:text-white"
+            >
+              Do Not Sell or Share My Personal Information
             </Link>
           </p>
           <p className="text-center">

@@ -14,6 +14,11 @@ import {
   trackAnalyticsEvent,
   trackPageView,
 } from "@/lib/site/analytics";
+import {
+  initMetaPixel,
+  resolveMetaPixelId,
+  trackMetaEvent,
+} from "@/lib/site/metaPixel";
 
 function applyAnalyticsScripts(): () => void {
   const settings = readAnalyticsSettings();
@@ -27,6 +32,18 @@ function applyAnalyticsScripts(): () => void {
   if (clarityId) {
     initMicrosoftClarity(clarityId);
   }
+
+  const metaPixelId = resolveMetaPixelId();
+  if (metaPixelId) {
+    initMetaPixel(metaPixelId);
+  }
+
+  const onContactLinkClick = (event: MouseEvent) => {
+    const link = (event.target as HTMLElement | null)?.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (link) {
+      trackMetaEvent("Contact");
+    }
+  };
 
   const onPhoneClick = (event: MouseEvent) => {
     if (!settings.trackPhoneClicks) {
@@ -65,10 +82,12 @@ function applyAnalyticsScripts(): () => void {
   };
 
   document.addEventListener("click", onPhoneClick);
+  document.addEventListener("click", onContactLinkClick);
   document.addEventListener("click", onOutboundClick);
 
   return () => {
     document.removeEventListener("click", onPhoneClick);
+    document.removeEventListener("click", onContactLinkClick);
     document.removeEventListener("click", onOutboundClick);
   };
 }
