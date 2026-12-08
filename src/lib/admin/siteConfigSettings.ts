@@ -584,7 +584,7 @@ export function createDefaultSiteConfigValues(): SiteConfigValues {
     mapMainUrl: "",
     mapFormShortcode: "",
     reviewDatePosition: "top",
-    socialFacebook: "",
+    socialFacebook: business.facebookUrl,
     socialTwitter: "",
     socialInstagram: business.instagramUrl,
     socialLinkedIn: "",
