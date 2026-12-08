@@ -29,6 +29,8 @@ export const business = {
   googleMapsUrl: "https://maps.google.com/?cid=16827320770652446759",
   /** Default for the Site Config Instagram setting. */
   instagramUrl: "https://www.instagram.com/elitebuilders.ix/",
+  /** Default for the Site Config Facebook setting. */
+  facebookUrl: "https://www.facebook.com/elitebuilders.ix/",
   /** RenoFi partner page — linked from the /financing page. */
   financingUrl: "https://pros.renofi.com/pros/elite-builders-ix-corp/financing",
 } as const;
