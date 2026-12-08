@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeDollarSign, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeDollarSign, Globe, MapPin, Phone, ShieldCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import LinksClickTracker from "@/components/site/links/LinksClickTracker";
 import LinksShareButton from "@/components/site/links/LinksShareButton";
@@ -249,6 +249,16 @@ export default function LinksPage() {
                   Call {business.phone}
                 </a>
               </p>
+            </li>
+            <li>
+              <LinkButton
+                item={{
+                  label: "Visit Our Website",
+                  sublabel: "elitebuildersco.com",
+                  href: "/",
+                  thumb: { icon: Globe },
+                }}
+              />
             </li>
 
             <li>
