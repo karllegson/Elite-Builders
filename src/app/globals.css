@@ -2391,3 +2391,10 @@ body {
     }
   }
 }
+
+/* /links: paint the whole page navy, so iPhone Safari shows navy, not white, behind the status
+   bar, the bottom toolbar and when scrolling past the ends. */
+html:has([data-links-page]),
+html:has([data-links-page]) body {
+  background-color: var(--color-brand-ink);
+}
