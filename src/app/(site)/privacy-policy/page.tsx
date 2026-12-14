@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/privacy-policy",
 });
 
-const LAST_UPDATED = "December 7, 2026";
+const LAST_UPDATED = "December 14, 2026";
 
 const metaPolicyLink = (
   <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">
@@ -88,6 +88,15 @@ export default function PrivacyPolicyPage() {
               <li>Any details you write about your project</li>
             </ul>
             <p>We also receive whatever you share with us when you call or email us directly.</p>
+            <p>
+              <strong>Facebook and Instagram lead forms and messages.</strong> If you ask for an
+              estimate through one of our lead forms on Facebook or Instagram, or send us a message on
+              Messenger or Instagram, Meta collects what you enter and passes it to us. This can
+              include your name, phone number, email address, city or ZIP code, the type of project
+              and your timeline. We use it only to reply to you and work on your project, as described
+              in Section 3. Meta&apos;s own use of that information is covered by Meta&apos;s Privacy
+              Policy.
+            </p>
             <p>
               <strong>Information collected automatically.</strong> We use Google Analytics 4 to
               understand how visitors use the Site. Google Analytics uses cookies and similar
@@ -248,7 +257,7 @@ export default function PrivacyPolicyPage() {
               <strong>Categories of personal information collected in the past 12 months:</strong>{" "}
               identifiers (name, email, phone); general location (city); project details you
               provide; and internet activity (Site usage data through Google Analytics and the Meta
-              Pixel). Sources: you, and your browser or device. Purposes: as described in Section 3.
+              Pixel). Sources: you (including through our Facebook and Instagram lead forms and messages), and your browser or device. Purposes: as described in Section 3.
               Disclosed to: the service providers, project partners and Meta described in Section 4.
             </p>
             <p>
